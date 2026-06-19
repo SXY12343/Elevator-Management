@@ -1,0 +1,217 @@
+{
+  "info": {
+    "name": "电梯传感器数据监控系统 API",
+    "description": "电梯监控系统 RESTful API 测试集合",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "认证",
+      "item": [
+        {
+          "name": "登录",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/auth/login",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "注册",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/auth/register",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"testuser\",\n  \"password\": \"test123\",\n  \"role\": \"viewer\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "电梯管理",
+      "item": [
+        {
+          "name": "获取所有电梯",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/elevators",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ]
+          }
+        },
+        {
+          "name": "筛选预警电梯",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/elevators?status=warning",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ]
+          }
+        },
+        {
+          "name": "搜索电梯",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/elevators?search=A座",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ]
+          }
+        },
+        {
+          "name": "获取电梯详情",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/elevators/1",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ]
+          }
+        },
+        {
+          "name": "创建电梯",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/elevators",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"E座-1号电梯\",\n  \"location\": \"E座办公楼\",\n  \"status\": \"normal\",\n  \"last_maintenance\": \"2024-12-01\"\n}"
+            }
+          }
+        },
+        {
+          "name": "更新电梯",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/elevators/1",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"warning\"\n}"
+            }
+          }
+        },
+        {
+          "name": "删除电梯",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/elevators/7",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "传感器管理",
+      "item": [
+        {
+          "name": "获取电梯传感器列表",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/elevators/1/sensors",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ]
+          }
+        },
+        {
+          "name": "为电梯添加传感器",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/elevators/1/sensors",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"humidity\",\n  \"max_value\": 100,\n  \"min_value\": 0\n}"
+            }
+          }
+        },
+        {
+          "name": "获取传感器历史数据",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/sensors/1/data?limit=50",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ]
+          }
+        },
+        {
+          "name": "录入传感器数据",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/sensors/1/data",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"value\": 35.5,\n  \"is_abnormal\": false\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "仪表盘",
+      "item": [
+        {
+          "name": "获取仪表盘统计",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/dashboard/stats",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ]
+          }
+        },
+        {
+          "name": "获取电梯图表数据",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/elevators/1/chart",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
